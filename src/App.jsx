@@ -1,0 +1,104 @@
+import { useEffect, useState } from 'react'
+import { supabase } from './lib/supabase'
+
+const img = (n) => `/maquette/${n}${n.includes('.') ? '' : '.jpg'}`
+const photos = {
+  'Textiles traditionnels': 'textiles', 'Sculpture sur bois': 'bois',
+  'Poterie et céramique': 'poterie', 'Vannerie et raphia': 'vannerie',
+  'Perlage et ornementation': 'perlage', 'Travail du cuir': 'cuir',
+  'Travail des métaux': 'metaux',
+}
+
+function Carte({ id, classe, image, surtitre, titre, texte, action }) {
+  return (
+    <article id={id} className={`carte ${classe}`}>
+      <div>
+        <h3>{surtitre}</h3>
+        <p className="titre">{titre}</p>
+        {texte && <p>{texte}</p>}
+        <span className="bouton">{action}</span>
+      </div>
+      <img src={img(image)} alt="" />
+    </article>
+  )
+}
+
+export default function App() {
+  const [categories, setCategories] = useState([])
+  const [erreur, setErreur] = useState('')
+
+  useEffect(() => {
+    supabase.from('craft_categories').select('id, name').order('id')
+      .then(({ data, error }) => error ? setErreur(error.message) : setCategories(data))
+  }, [])
+
+  return (
+    <>
+      <header>
+        <a href="#accueil"><img src="/logo.jpeg" alt="ArtisMboa" /></a>
+        <nav>
+          <a className="actif" href="#accueil">Accueil</a>
+          <a href="#musee">Musée numérique</a>
+          <a href="#univers">Explorer</a>
+          <a href="#artisans">Artisans</a>
+          <a href="#marketplace">Marketplace</a>
+          <a href="#mission">À propos</a>
+        </nav>
+        <button className="bouton">Se connecter</button>
+      </header>
+
+      <main>
+        <section id="accueil" className="hero">
+          <div>
+            <span className="badge">Le patrimoine camerounais à l’honneur</span>
+            <h1>L’Afrique crée.<br /><em>Le monde découvre.</em></h1>
+            <p>Explorez les savoir-faire, les histoires et les créations qui font vivre notre patrimoine.</p>
+            <a className="bouton" href="#univers">Explorer le patrimoine</a>
+            <a className="bouton contour" href="#artisans">Découvrir les artisans</a>
+          </div>
+          <img src={img('hero')} alt="Femme en coiffe colorée entourée d’un masque, d’une poterie et de tissus" />
+        </section>
+
+        <section id="univers">
+          <h2>Explorer les univers</h2>
+          <p className="sous">Une richesse culturelle à découvrir sans limite</p>
+          {erreur && <p className="sous">Impossible de charger les catégories : {erreur}</p>}
+          <div className="univers">
+            {categories.map((c) => (
+              <figure key={c.id}>
+                {photos[c.name] && <img src={img(photos[c.name])} alt="" />}
+                <figcaption>{c.name}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+
+        <div className="grille deux">
+          <Carte id="musee" classe="verte" image="musee" surtitre="Musée numérique"
+            titre="Plongez au cœur de notre patrimoine"
+            texte="Découvrez l’histoire, les techniques et les origines de nos créations artisanales."
+            action="Bientôt disponible" />
+          <Carte id="artisans" classe="claire" image="artisan" surtitre="Nos artisans"
+            titre="Des talents d’exception, une passion partagée"
+            texte="Rencontrez les artisans qui perpétuent et réinventent nos savoir-faire."
+            action="Bientôt disponible" />
+        </div>
+        <div className="grille trois">
+          <Carte id="marketplace" classe="claire" image="boutique" surtitre="Marketplace"
+            titre="Achetez local, soutenez nos artisans" action="Bientôt disponible" />
+          <Carte id="assistant" classe="verte" image="robot" surtitre="ArtisMboa Intelligence"
+            titre="Posez vos questions à notre assistant culturel" action="Bientôt disponible" />
+          <Carte id="mission" classe="claire" image="afrique" surtitre="Notre mission"
+            titre="Préserver, valoriser et transmettre le patrimoine artisanal camerounais"
+            action="En savoir plus" />
+        </div>
+      </main>
+
+      <footer>
+        <strong>ArtisMboa</strong>
+        <span>La mémoire de nos créations, l’avenir de notre patrimoine.</span>
+        <span>Yaoundé, Cameroun</span>
+      </footer>
+    </>
+  )
+}
