@@ -3,6 +3,7 @@ import { supabase } from './lib/supabase'
 import Auth from './Auth'
 import Artisan from './Artisan'
 import Admin from './Admin'
+import Catalogue from './Catalogue'
 
 const img = (n) => `/maquette/${n}${n.includes('.') ? '' : '.jpg'}`
 const photos = {
@@ -68,6 +69,7 @@ useEffect(() => {
           <a href="#marketplace">Marketplace</a>
           <a href="#mission">À propos</a>
         </nav>
+        <div className="actions">
         {role === 'admin' && <button className="bouton" onClick={() => setAdmin(true)}>Administration</button>}
         {session && <button className="bouton" onClick={() => setEspace(true)}>Espace artisan</button>}
         {session
@@ -75,6 +77,7 @@ useEffect(() => {
       Déconnexion ({session.user.user_metadata.first_name})
     </button>
   : <button className="bouton" onClick={() => setOuvert(true)}>Se connecter</button>}
+         </div>
       </header>
       {ouvert && <Auth onClose={() => setOuvert(false)} />}
       {espace && session && <Artisan session={session} categories={categories}
@@ -107,6 +110,7 @@ useEffect(() => {
             ))}
           </div>
         </section>
+        <Catalogue categories={categories} />
 
         <div className="grille deux">
           <Carte id="musee" classe="verte" image="musee" surtitre="Musée numérique"

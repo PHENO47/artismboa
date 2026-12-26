@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { supabase } from './lib/supabase'
+import ValidationCreations from './ValidationCreations'
 
 const actions = { en_examen: 'En examen', complements_requis: 'Demander des compléments',
   verifie: 'Vérifier', certifie: 'Certifier', refuse: 'Refuser' }
@@ -59,6 +60,7 @@ export default function Admin({ onClose }) {
             </div>
           </article>
         ))}
+        <ValidationCreations />
         <button className="lien" onClick={onClose}>Fermer</button>
       </div>
     </div>

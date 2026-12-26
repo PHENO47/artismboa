@@ -74,3 +74,14 @@ figcaption { flex: 1; display: grid; place-items: center; }
 .boite .champs input, .boite .champs select { padding:.6rem; border:1px solid var(--or); border-radius:8px; font:inherit; }
 .voile { display:flex; align-items:flex-start; justify-content:center; overflow-y:auto; overscroll-behavior:contain; }
 .boite { margin:auto; flex-shrink:0; }
+#catalogue { padding:1.5rem 2rem; }
+.filtres { display:flex; flex-wrap:wrap; gap:.6rem; justify-content:center; margin:1rem 0; }
+.filtres input, .filtres select { padding:.6rem; border:1px solid var(--or); border-radius:8px; font:inherit; }
+.fiches { display:grid; gap:1rem; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); align-items:start; }
+.fiche { background:#fff; border-radius:14px; overflow:hidden; }
+.fiche > img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; }
+.fiche > div { padding:1rem; }
+.vignettes { display:flex; gap:.4rem; flex-wrap:wrap; }
+.vignettes img { width:110px; height:90px; object-fit:cover; border-radius:8px; }
+.actions { display:flex; flex-wrap:wrap; gap:.5rem; }
+header { max-width:1400px; }
