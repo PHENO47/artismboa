@@ -60,6 +60,33 @@ export default function Creations({ uid, categories, onClose }) {
     setEnvoi(false)
   }
 
+  async function analyser(e) {
+  const champs = e.target.form.elements
+  const fichier = champs.photos.files[0]
+  if (!fichier) return setMessage('Choisissez d’abord une photo.')
+  setEnvoi(true)
+  setMessage('Analyse en cours…')
+  try {
+    const blob = await reduire(fichier)
+    const url = await new Promise((ok) => {
+      const lecteur = new FileReader()
+      lecteur.onload = () => ok(lecteur.result)
+      lecteur.readAsDataURL(blob)
+    })
+    const { data, error } = await supabase.functions.invoke('analyse-photo',
+      { body: { image: url.split(',')[1] } })
+    if (error) throw error
+    const p = data.proposition
+    for (const nom of ['title', 'description', 'materials', 'techniques'])
+      champs[nom].value = p[nom] ?? ''
+    champs.category_id.value = categories.find((c) => c.name === p.category)?.id ?? ''
+    setMessage('Suggestions de l’IA : vérifiez et corrigez avant de publier.')
+  } catch {
+    setMessage('L’analyse est indisponible. Remplissez la fiche à la main.')
+  }
+  setEnvoi(false)
+  }
+
   async function retirer(id) {
     const { error } = await supabase.from('craft_items')
       .update({ status: 'retire' }).eq('id', id)
@@ -82,6 +109,12 @@ export default function Creations({ uid, categories, onClose }) {
         ))}
         <form className="champs" onSubmit={publier}>
           <h3>Publier une création</h3>
+          <label>Photos (1 à 5)
+            <input name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple required />
+          </label>
+          <button type="button" className="bouton" disabled={envoi} onClick={analyser}>
+            Pré-remplir avec l’IA
+          </button>  
           <input name="title" placeholder="Titre de l’œuvre" required />
           <select name="category_id" required defaultValue="">
             <option value="" disabled>Catégorie</option>
@@ -97,9 +130,7 @@ export default function Creations({ uid, categories, onClose }) {
           <input name="techniques" placeholder="Techniques de fabrication" required />
           <textarea name="origin" placeholder="Origine culturelle (seulement si vous la connaissez)" />
           <input name="source" placeholder="Source de cette information" />
-          <label>Photos (1 à 5)
-            <input name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple required />
-          </label>
+
           <button className="bouton" disabled={envoi}>{envoi ? 'Envoi…' : 'Publier'}</button>
         </form>
         {message && <p role="alert">{message}</p>}
