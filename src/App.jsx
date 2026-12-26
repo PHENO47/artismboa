@@ -4,6 +4,7 @@ import Auth from './Auth'
 import Artisan from './Artisan'
 import Admin from './Admin'
 import Catalogue from './Catalogue'
+import Assistant from './Assistant'
 
 const img = (n) => `/maquette/${n}${n.includes('.') ? '' : '.jpg'}`
 const photos = {
@@ -63,7 +64,7 @@ useEffect(() => {
         <a href="#accueil"><img src="/logo.jpeg" alt="ArtisMboa" /></a>
         <nav>
           <a className="actif" href="#accueil">Accueil</a>
-          <a href="#musee">Musée numérique</a>
+          <a href="#catalogue">Musée numérique</a>
           <a href="#univers">Explorer</a>
           <a href="#artisans">Artisans</a>
           <a href="#marketplace">Marketplace</a>
@@ -111,6 +112,7 @@ useEffect(() => {
           </div>
         </section>
         <Catalogue categories={categories} />
+        <Assistant />
 
         <div className="grille deux">
           <Carte id="musee" classe="verte" image="musee" surtitre="Musée numérique"
