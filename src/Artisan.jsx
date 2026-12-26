@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { supabase } from './lib/supabase'
 import { regions } from './Auth'
+import Creations from './Creations'
 
 const statuts = {
   en_attente: 'En attente', en_examen: 'En cours d’examen',
@@ -49,6 +50,8 @@ export default function Artisan({ session, categories, onClose }) {
     if (error) setMessage('La demande n’a pas pu être enregistrée.')
     else charger()
   }
+  if (['verifie', 'certifie'].includes(demande?.status))
+    return <Creations uid={uid} categories={categories} onClose={onClose} />
 
   return (
     <div className="voile">
