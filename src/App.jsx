@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { supabase } from './lib/supabase'
+import Auth from './Auth'
 
 const img = (n) => `/maquette/${n}${n.includes('.') ? '' : '.jpg'}`
 const photos = {
@@ -26,6 +27,16 @@ function Carte({ id, classe, image, surtitre, titre, texte, action }) {
 export default function App() {
   const [categories, setCategories] = useState([])
   const [erreur, setErreur] = useState('')
+  const [session, setSession] = useState(null)
+const [ouvert, setOuvert] = useState(false)
+
+useEffect(() => {
+  const { data } = supabase.auth.onAuthStateChange((_evenement, s) => {
+    setSession(s)
+    if (s) setOuvert(false)
+  })
+  return () => data.subscription.unsubscribe()
+}, [])
 
   useEffect(() => {
     supabase.from('craft_categories').select('id, name').order('id')
@@ -44,8 +55,13 @@ export default function App() {
           <a href="#marketplace">Marketplace</a>
           <a href="#mission">À propos</a>
         </nav>
-        <button className="bouton">Se connecter</button>
+        {session
+  ? <button className="bouton" onClick={() => supabase.auth.signOut()}>
+      Déconnexion ({session.user.user_metadata.first_name})
+    </button>
+  : <button className="bouton" onClick={() => setOuvert(true)}>Se connecter</button>}
       </header>
+      {ouvert && <Auth onClose={() => setOuvert(false)} />}
 
       <main>
         <section id="accueil" className="hero">

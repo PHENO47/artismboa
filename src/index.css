@@ -61,3 +61,7 @@ figcaption { flex: 1; display: grid; place-items: center; }
 .trois .carte > img { flex: 1.15; }
 .trois .titre { font-size: 1.05rem; }
 #mission > img { object-fit: contain; }
+.voile { position:fixed; inset:0; z-index:10; display:grid; place-items:center; padding:1rem; background:rgba(13,59,39,.75); overflow:auto; }
+.boite { display:flex; flex-direction:column; gap:.7rem; width:100%; max-width:400px; padding:1.5rem; border-radius:18px; background:var(--creme); }
+.boite input:not([type=checkbox]), .boite select { padding:.6rem; border:1px solid var(--or); border-radius:8px; font:inherit; }
+.boite .lien { border:0; background:none; color:var(--vert); text-decoration:underline; cursor:pointer; }
