@@ -3,8 +3,7 @@ import { supabase } from './lib/supabase'
 import Auth from './Auth'
 import Artisan from './Artisan'
 import Admin from './Admin'
-import Catalogue from './Catalogue'
-import Assistant from './Assistant'
+import Pages from './Pages'
 
 const img = (n) => `/maquette/${n}${n.includes('.') ? '' : '.jpg'}`
 const photos = {
@@ -14,14 +13,14 @@ const photos = {
   'Travail des métaux': 'metaux',
 }
 
-function Carte({ id, classe, image, surtitre, titre, texte, action }) {
+function Carte({ id, classe, image, surtitre, titre, texte, action, lien }) {
   return (
     <article id={id} className={`carte ${classe}`}>
       <div>
         <h3>{surtitre}</h3>
         <p className="titre">{titre}</p>
         {texte && <p>{texte}</p>}
-        <span className="bouton">{action}</span>
+        <a className="bouton" href={lien}>{action}</a>
       </div>
       <img src={img(image)} alt="" />
     </article>
@@ -64,11 +63,11 @@ useEffect(() => {
         <a href="#accueil"><img src="/logo.jpeg" alt="ArtisMboa" /></a>
         <nav>
           <a className="actif" href="#accueil">Accueil</a>
-          <a href="#catalogue">Musée numérique</a>
+          <a href="#musee-numerique">Musée numérique</a>
           <a href="#univers">Explorer</a>
-          <a href="#artisans">Artisans</a>
-          <a href="#marketplace">Marketplace</a>
-          <a href="#mission">À propos</a>
+          <a href="#nos-artisans">Artisans</a>
+          <a href="#boutique">Marketplace</a>
+          <a href="#a-propos">À propos</a>
         </nav>
         <div className="actions">
         {role === 'admin' && <button className="bouton" onClick={() => setAdmin(true)}>Administration</button>}
@@ -80,6 +79,7 @@ useEffect(() => {
   : <button className="bouton" onClick={() => setOuvert(true)}>Se connecter</button>}
          </div>
       </header>
+      <Pages categories={categories} />
       {ouvert && <Auth onClose={() => setOuvert(false)} />}
       {espace && session && <Artisan session={session} categories={categories}
         onClose={() => setEspace(false)} />}
@@ -93,7 +93,7 @@ useEffect(() => {
             <h1>L’Afrique crée.<br /><em>Le monde découvre.</em></h1>
             <p>Explorez les savoir-faire, les histoires et les créations qui font vivre notre patrimoine.</p>
             <a className="bouton" href="#univers">Explorer le patrimoine</a>
-            <a className="bouton contour" href="#artisans">Découvrir les artisans</a>
+            <a className="bouton contour" href="#nos-artisans">Découvrir les artisans</a>
           </div>
           <img src={img('hero')} alt="Femme en coiffe colorée entourée d’un masque, d’une poterie et de tissus" />
         </section>
@@ -111,34 +111,44 @@ useEffect(() => {
             ))}
           </div>
         </section>
-        <Catalogue categories={categories} />
-        <Assistant />
 
         <div className="grille deux">
           <Carte id="musee" classe="verte" image="musee" surtitre="Musée numérique"
             titre="Plongez au cœur de notre patrimoine"
             texte="Découvrez l’histoire, les techniques et les origines de nos créations artisanales."
-            action="Bientôt disponible" />
+            action="Visiter le musée" lien="#musee-numerique" />
           <Carte id="artisans" classe="claire" image="artisan" surtitre="Nos artisans"
             titre="Des talents d’exception, une passion partagée"
             texte="Rencontrez les artisans qui perpétuent et réinventent nos savoir-faire."
-            action="Bientôt disponible" />
+            action="Découvrir les artisans" lien="#nos-artisans" />
         </div>
         <div className="grille trois">
           <Carte id="marketplace" classe="claire" image="boutique" surtitre="Marketplace"
-            titre="Achetez local, soutenez nos artisans" action="Bientôt disponible" />
+            titre="Achetez local, soutenez nos artisans" action="Découvrir la boutique" lien="#boutique" />
           <Carte id="assistant" classe="verte" image="robot" surtitre="ArtisMboa Intelligence"
-            titre="Posez vos questions à notre assistant culturel" action="Bientôt disponible" />
+            titre="Posez vos questions à notre assistant culturel" action="Discuter avec l’IA" lien="#assistant-ia" />
           <Carte id="mission" classe="claire" image="afrique" surtitre="Notre mission"
             titre="Préserver, valoriser et transmettre le patrimoine artisanal camerounais"
-            action="En savoir plus" />
+            action="En savoir plus" lien="#a-propos" />
         </div>
       </main>
 
       <footer>
-        <strong>ArtisMboa</strong>
-        <span>La mémoire de nos créations, l’avenir de notre patrimoine.</span>
-        <span>Yaoundé, Cameroun</span>
+        <div>
+          <img src="/logo.jpeg" alt="ArtisMboa" />
+          <p>La mémoire de nos créations,<br />l’avenir de notre patrimoine.</p>
+        </div>
+        <div>
+          <strong>Découvrir</strong>
+          <a href="#musee-numerique">Musée numérique</a>
+          <a href="#nos-artisans">Nos artisans</a>
+          <a href="#assistant-ia">Assistant culturel</a>
+          <a href="#a-propos">À propos</a>
+        </div>
+        <div>
+          <strong>Nous trouver</strong>
+          <span>Yaoundé, Cameroun</span>
+        </div>
       </footer>
     </>
   )
