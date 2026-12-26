@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { supabase } from './lib/supabase'
 import Auth from './Auth'
 import Artisan from './Artisan'
+import Admin from './Admin'
 
 const img = (n) => `/maquette/${n}${n.includes('.') ? '' : '.jpg'}`
 const photos = {
@@ -31,6 +32,16 @@ export default function App() {
   const [session, setSession] = useState(null)
   const [ouvert, setOuvert] = useState(false)
   const [espace, setEspace] = useState(false)
+  const [role, setRole] = useState(null)
+  const [admin, setAdmin] = useState(false)
+
+useEffect(() => {
+  setRole(null)
+  setAdmin(false)
+  if (!session) return
+  supabase.from('profiles').select('role').eq('id', session.user.id).single()
+    .then(({ data }) => setRole(data?.role))
+}, [session?.user.id])
 
 useEffect(() => {
   const { data } = supabase.auth.onAuthStateChange((_evenement, s) => {
@@ -57,6 +68,7 @@ useEffect(() => {
           <a href="#marketplace">Marketplace</a>
           <a href="#mission">À propos</a>
         </nav>
+        {role === 'admin' && <button className="bouton" onClick={() => setAdmin(true)}>Administration</button>}
         {session && <button className="bouton" onClick={() => setEspace(true)}>Espace artisan</button>}
         {session
   ? <button className="bouton" onClick={() => supabase.auth.signOut()}>
@@ -66,7 +78,9 @@ useEffect(() => {
       </header>
       {ouvert && <Auth onClose={() => setOuvert(false)} />}
       {espace && session && <Artisan session={session} categories={categories}
-  onClose={() => setEspace(false)} />}
+        onClose={() => setEspace(false)} />}
+      {admin && role === 'admin' && <Admin onClose={() => setAdmin(false)} />}
+
 
       <main>
         <section id="accueil" className="hero">
