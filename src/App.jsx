@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { supabase } from './lib/supabase'
 import Auth from './Auth'
+import Artisan from './Artisan'
 
 const img = (n) => `/maquette/${n}${n.includes('.') ? '' : '.jpg'}`
 const photos = {
@@ -28,7 +29,8 @@ export default function App() {
   const [categories, setCategories] = useState([])
   const [erreur, setErreur] = useState('')
   const [session, setSession] = useState(null)
-const [ouvert, setOuvert] = useState(false)
+  const [ouvert, setOuvert] = useState(false)
+  const [espace, setEspace] = useState(false)
 
 useEffect(() => {
   const { data } = supabase.auth.onAuthStateChange((_evenement, s) => {
@@ -55,6 +57,7 @@ useEffect(() => {
           <a href="#marketplace">Marketplace</a>
           <a href="#mission">À propos</a>
         </nav>
+        {session && <button className="bouton" onClick={() => setEspace(true)}>Espace artisan</button>}
         {session
   ? <button className="bouton" onClick={() => supabase.auth.signOut()}>
       Déconnexion ({session.user.user_metadata.first_name})
@@ -62,6 +65,8 @@ useEffect(() => {
   : <button className="bouton" onClick={() => setOuvert(true)}>Se connecter</button>}
       </header>
       {ouvert && <Auth onClose={() => setOuvert(false)} />}
+      {espace && session && <Artisan session={session} categories={categories}
+  onClose={() => setEspace(false)} />}
 
       <main>
         <section id="accueil" className="hero">

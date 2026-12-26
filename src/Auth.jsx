@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { supabase } from './lib/supabase'
 
-const regions = ['Adamaoua', 'Centre', 'Est', 'Extrême-Nord', 'Littoral',
+export const regions = ['Adamaoua', 'Centre', 'Est', 'Extrême-Nord', 'Littoral',
   'Nord', 'Nord-Ouest', 'Ouest', 'Sud', 'Sud-Ouest']
 
 export default function Auth({ onClose }) {

@@ -65,3 +65,5 @@ figcaption { flex: 1; display: grid; place-items: center; }
 .boite { display:flex; flex-direction:column; gap:.7rem; width:100%; max-width:400px; padding:1.5rem; border-radius:18px; background:var(--creme); }
 .boite input:not([type=checkbox]), .boite select { padding:.6rem; border:1px solid var(--or); border-radius:8px; font:inherit; }
 .boite .lien { border:0; background:none; color:var(--vert); text-decoration:underline; cursor:pointer; }
+.boite textarea { padding:.6rem; border:1px solid var(--or); border-radius:8px; font:inherit; min-height:70px; }
+.boite { margin:auto; }
