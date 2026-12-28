@@ -9,11 +9,17 @@ export default function Article({ id }) {
   const [total, setTotal] = useState(0)
   const [commentaires, setCommentaires] = useState([])
   const [message, setMessage] = useState('')
+  const [admin, setAdmin] = useState(false)
 
   async function charger() {
     const { data: auth } = await supabase.auth.getSession()
     const moi = auth.session?.user.id ?? null
     setUid(moi)
+    if (moi) {
+      const { data: profil } = await supabase.from('profiles')
+        .select('role').eq('id', moi).single()
+      setAdmin(profil?.role === 'admin')
+    }
     const { data } = await supabase.from('craft_items').select('*')
       .eq('id', id).eq('status', 'publie').maybeSingle()
     setFiche(data)
@@ -51,7 +57,10 @@ export default function Article({ id }) {
   }
 
   async function supprimer(commentaire) {
-    await supabase.from('item_comments').delete().eq('id', commentaire)
+    if (!window.confirm('Supprimer ce commentaire ?')) return
+    const { error } = await supabase.from('item_comments')
+      .delete().eq('id', commentaire)
+    if (error) setMessage('Suppression impossible.')
     charger()
   }
 
@@ -73,7 +82,8 @@ export default function Article({ id }) {
           {commentaires.map((c) => (
             <p key={c.id} className="bloc">
               <strong>{c.author_name}</strong> : {c.body}{' '}
-              {c.user_id === uid && <button onClick={() => supprimer(c.id)}>Supprimer</button>}
+              {(c.user_id === uid || admin) &&
+                <button className="lien" onClick={() => supprimer(c.id)}>Supprimer</button>}
             </p>
           ))}
           {uid ? <form className="filtres" onSubmit={commenter}>
