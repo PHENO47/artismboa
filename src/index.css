@@ -160,3 +160,8 @@ footer p { margin:0; }
   nav { display:grid; grid-template-columns:repeat(3,1fr); gap:.25rem; overflow:visible; }
   nav a { padding:.35rem .2rem; font-size:.78rem; text-align:center; }
 }
+.profil { display:flex; flex-direction:column; align-items:center; gap:.4rem; }
+.profil img { width:90px; height:90px; border-radius:50%; object-fit:cover; }
+img.pastille { object-fit:cover; }
+.photo-entete { padding:0; border:3px solid var(--or); border-radius:50%; background:none; cursor:pointer; line-height:0; align-self:center; }
+.photo-entete img { width:44px; height:44px; border-radius:50%; object-fit:cover; }

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { supabase } from './lib/supabase'
 import Catalogue from './Catalogue'
 import Assistant from './Assistant'
+import { avatarUrl } from './Avatar'
 
 const pages = {
   'musee-numerique': ['Musée numérique', 'Les objets, les techniques et les lieux de notre patrimoine.', 'musee'],
@@ -61,7 +62,9 @@ export default function Pages({ categories }) {
         {!artisans.length && <p>Aucun artisan à afficher.</p>}
         {artisans.map((a, i) => (
           <article key={i} className="bloc">
-            <span className="pastille">{a.workshop_name[0]}</span>
+            {a.avatar_path
+              ? <img className="pastille" src={avatarUrl(a.avatar_path)} alt="" />
+              : <span className="pastille">{a.workshop_name[0]}</span>}
             <h3>{a.workshop_name}</h3>
             <p><strong>{a.status === 'certifie' ? 'Certifié' : 'Vérifié'}</strong> · {a.category}</p>
             <p>{a.city} ({a.region})</p>

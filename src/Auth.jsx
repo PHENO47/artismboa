@@ -4,7 +4,14 @@ import { supabase } from './lib/supabase'
 export const regions = ['Adamaoua', 'Centre', 'Est', 'Extrême-Nord', 'Littoral',
   'Nord', 'Nord-Ouest', 'Ouest', 'Sud', 'Sud-Ouest']
 
-export default function Auth({ onClose }) {
+const traductions = {
+  invalid_credentials: 'E-mail ou mot de passe incorrect.',
+  user_already_exists: 'Un compte existe déjà avec cet e-mail.',
+  email_not_confirmed: 'Confirmez d’abord votre adresse e-mail.',
+  weak_password: 'Mot de passe trop faible.',
+}
+
+export default function Auth({ onClose, onArtisan }) {
   const [inscription, setInscription] = useState(false)
   const [message, setMessage] = useState('')
   const [envoi, setEnvoi] = useState(false)
@@ -22,19 +29,14 @@ export default function Auth({ onClose }) {
           ...identifiants,
           options: { data: {
             first_name: f.first_name, last_name: f.last_name,
-            phone: f.phone, region: f.region,
+            phone: f.phone, region: f.region, account_type: f.account_type,
           } },
         })
       : await supabase.auth.signInWithPassword(identifiants)
     setEnvoi(false)
-const traductions = {
-  invalid_credentials: 'E-mail ou mot de passe incorrect.',
-  user_already_exists: 'Un compte existe déjà avec cet e-mail.',
-  email_not_confirmed: 'Confirmez d’abord votre adresse e-mail.',
-  weak_password: 'Mot de passe trop faible.',
-}
-if (error) setMessage(traductions[error.code] ?? 'Une erreur est survenue. Réessayez.')
+    if (error) setMessage(traductions[error.code] ?? 'Une erreur est survenue. Réessayez.')
     else if (!data.session) setMessage('Vérifiez votre boîte e-mail pour confirmer le compte.')
+    else if (inscription && f.account_type === 'artisan') onArtisan()
   }
 
   return (
@@ -42,6 +44,8 @@ if (error) setMessage(traductions[error.code] ?? 'Une erreur est survenue. Rées
       <form className="boite" onSubmit={valider}>
         <h2>{inscription ? 'Créer un compte' : 'Se connecter'}</h2>
         {inscription && <>
+          <label><input type="radio" name="account_type" value="visiteur" defaultChecked /> Je suis visiteur</label>
+          <label><input type="radio" name="account_type" value="artisan" /> Je suis artisan</label>
           <input name="first_name" placeholder="Prénom" required />
           <input name="last_name" placeholder="Nom" required />
           <input name="phone" type="tel" placeholder="Téléphone (facultatif)" />

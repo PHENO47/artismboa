@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
 import { supabase } from './lib/supabase'
 import { regions } from './Auth'
+import Avatar from './Avatar'
 
 const statuts = { en_attente: 'En attente de validation', publie: 'Publiée',
   refuse: 'Refusée', retire: 'Retirée' }
 
-async function reduire(fichier) {
+export async function reduire(fichier) {
   const image = await createImageBitmap(fichier)
   const echelle = Math.min(1, 1200 / Math.max(image.width, image.height))
   const toile = document.createElement('canvas')
@@ -98,6 +99,7 @@ export default function Creations({ uid, categories, onClose }) {
     <div className="voile">
       <div className="boite large">
         <h2>Mes créations</h2>
+        <Avatar uid={uid} />
         {creations.map((c) => (
           <article key={c.id} className="demande">
             <strong>{c.title} ({c.reference})</strong>

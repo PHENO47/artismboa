@@ -4,6 +4,7 @@ import Auth from './Auth'
 import Artisan from './Artisan'
 import Admin from './Admin'
 import Pages from './Pages'
+import { PhotoEntete } from './Avatar'
 
 const img = (n) => `/maquette/${n}${n.includes('.') ? '' : '.jpg'}`
 const photos = {
@@ -70,6 +71,8 @@ useEffect(() => {
           <a href="#a-propos">À propos</a>
         </nav>
         <div className="actions">
+        {session && <PhotoEntete key={session.user.id} uid={session.user.id}
+          onClick={() => setEspace(true)} />}
         {role === 'admin' && <button className="bouton" onClick={() => setAdmin(true)}>Administration</button>}
         {session && <button className="bouton" onClick={() => setEspace(true)}>Espace artisan</button>}
         {session
@@ -80,7 +83,7 @@ useEffect(() => {
          </div>
       </header>
       <Pages categories={categories} />
-      {ouvert && <Auth onClose={() => setOuvert(false)} />}
+      {ouvert && <Auth onClose={() => setOuvert(false)} onArtisan={() => setEspace(true)} />}
       {espace && session && <Artisan session={session} categories={categories}
         onClose={() => setEspace(false)} />}
       {admin && role === 'admin' && <Admin onClose={() => setAdmin(false)} />}
