@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { supabase } from './lib/supabase'
 import { regions } from './Auth'
 import ModifierCreation from './ModifierCreation'
+import Vente from './Vente'
 
 const statuts = { en_attente: 'En attente de validation', publie: 'Publiée',
   refuse: 'Refusée', retire: 'Retirée' }
@@ -112,6 +113,7 @@ export default function Creations({ uid, categories, onClose }) {
               <button className="lien" onClick={() => setEdition(c.id)}>Modifier</button>}
             {c.status !== 'retire' &&
               <button className="lien" onClick={() => retirer(c.id)}>Retirer</button>}
+            {c.status === 'publie' && <Vente itemId={c.id} />}
           </article>
         ))}
         <form className="champs" onSubmit={publier}>

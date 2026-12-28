@@ -5,6 +5,7 @@ import Assistant from './Assistant'
 import { avatarUrl } from './Avatar'
 import Article from './Article'
 import Profil from './Profil'
+import Marketplace from './Marketplace'
 
 const pages = {
   'musee-numerique': ['Musée numérique', 'Les objets, les techniques et les lieux de notre patrimoine.', 'musee'],
@@ -78,12 +79,7 @@ export default function Pages({ categories }) {
         ))}
       </div>}
 
-      {page === 'boutique' && <div className="contenu fiches">
-        <article className="bloc"><h3>En préparation</h3>
-          <p>La vente en ligne n’est pas encore ouverte.</p></article>
-        <article className="bloc"><h3>Découvrir dès maintenant</h3>
-          <p>Parcourez les créations dans le <a href="#musee-numerique">musée numérique</a>.</p></article>
-      </div>}
+      {page === 'boutique' && <Marketplace categories={categories} />}
 
       {page === 'a-propos' && <div className="contenu fiches">
         {blocs.map(([t, texte]) => (

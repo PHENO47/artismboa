@@ -177,3 +177,8 @@ img.pastille { object-fit:cover; }
 .profil-page h2 { text-align:left; }
 .profil-page .champs { margin-bottom:1rem; }
 .profil-page .champs input, .profil-page .champs select { padding:.6rem; border:1px solid var(--or); border-radius:8px; font:inherit; width:100%; }
+.annonces { display:grid; gap:1rem; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); }
+.annonces article { display:flex; flex-direction:column; gap:.2rem; }
+.annonces img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:10px; }
+.annonces .bouton { text-align:center; margin-top:.3rem; }
+@media (max-width:600px) { .annonces { grid-template-columns:repeat(2,1fr); } }
