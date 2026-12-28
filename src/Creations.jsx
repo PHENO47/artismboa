@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { supabase } from './lib/supabase'
 import { regions } from './Auth'
+import ModifierCreation from './ModifierCreation'
 
 const statuts = { en_attente: 'En attente de validation', publie: 'Publiée',
   refuse: 'Refusée', retire: 'Retirée' }
@@ -19,6 +20,7 @@ export default function Creations({ uid, categories, onClose }) {
   const [creations, setCreations] = useState([])
   const [message, setMessage] = useState('')
   const [envoi, setEnvoi] = useState(false)
+  const [edition, setEdition] = useState(null)
 
   async function charger() {
     const { data, error } = await supabase.from('craft_items')
@@ -94,6 +96,9 @@ export default function Creations({ uid, categories, onClose }) {
     else charger()
   }
 
+  if (edition) return <ModifierCreation id={edition} uid={uid} categories={categories}
+    onClose={() => { setEdition(null); charger() }} />
+
   return (
     <div className="voile">
       <div className="boite large">
@@ -103,6 +108,8 @@ export default function Creations({ uid, categories, onClose }) {
             <strong>{c.title} ({c.reference})</strong>
             <span>{statuts[c.status]}</span>
             {c.admin_note && <span>Message : {c.admin_note}</span>}
+            {c.status !== 'retire' &&
+              <button className="lien" onClick={() => setEdition(c.id)}>Modifier</button>}
             {c.status !== 'retire' &&
               <button className="lien" onClick={() => retirer(c.id)}>Retirer</button>}
           </article>
