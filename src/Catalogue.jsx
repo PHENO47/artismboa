@@ -44,14 +44,7 @@ export default function Catalogue({ categories }) {
             <div>
               <strong>{f.title}</strong>
               <p>{f.artisan_name}, {f.locality} ({f.region})</p>
-              <details>
-                <summary>Voir la fiche</summary>
-                <p>{f.description}</p>
-                <p>Matériaux : {f.materials}</p>
-                <p>Techniques : {f.techniques}</p>
-                {f.origin && <p>Origine : {f.origin} (source : {f.source || 'non indiquée'})</p>}
-                <small>Réf. {f.reference}, fiche validée par ArtisMboa</small>
-              </details>
+              <a className="bouton" href={`#article-${f.id}`}>Voir l’article</a>
             </div>
           </article>
         ))}

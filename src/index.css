@@ -165,3 +165,15 @@ footer p { margin:0; }
 img.pastille { object-fit:cover; }
 .photo-entete { padding:0; border:3px solid var(--or); border-radius:50%; background:none; cursor:pointer; line-height:0; align-self:center; }
 .photo-entete img { width:44px; height:44px; border-radius:50%; object-fit:cover; }
+.article { max-width:800px; }
+.galerie { display:flex; flex-wrap:wrap; gap:.6rem; }
+.galerie img { width:100%; max-width:380px; border-radius:14px; }
+.photo-entete { width:50px; height:50px; display:grid; place-items:center; text-decoration:none; }
+.photo-entete span { font:700 1.3rem Georgia, serif; color:var(--vert); line-height:1; }
+.profil-page { max-width:520px; }
+.profil-page .champs label { display:flex; flex-direction:column; gap:.2rem; }
+.article h2 { text-align:left; margin:.8rem 0; }
+.article a, .profil-page a { color:var(--vert); }
+.profil-page h2 { text-align:left; }
+.profil-page .champs { margin-bottom:1rem; }
+.profil-page .champs input, .profil-page .champs select { padding:.6rem; border:1px solid var(--or); border-radius:8px; font:inherit; width:100%; }

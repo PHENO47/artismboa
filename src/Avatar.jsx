@@ -44,7 +44,7 @@ export default function Avatar({ uid }) {
     </label>
   )
 }
-export function PhotoEntete({ uid, onClick }) {
+export function PhotoEntete({ uid, nom }) {
   const [chemin, setChemin] = useState(null)
 
   useEffect(() => {
@@ -56,11 +56,10 @@ export function PhotoEntete({ uid, onClick }) {
     return () => window.removeEventListener('photo-changee', charger)
   }, [uid])
 
-  if (!chemin) return null
-
   return (
-    <button className="photo-entete" onClick={onClick}>
-      <img src={avatarUrl(chemin)} alt="Mon profil" />
-    </button>
+    <a className="photo-entete" href="#mon-profil" title="Mon profil">
+      {chemin ? <img src={avatarUrl(chemin)} alt="Mon profil" />
+        : <span>{nom?.[0]?.toUpperCase() ?? '?'}</span>}
+    </a>
   )
 }

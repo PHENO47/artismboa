@@ -71,16 +71,23 @@ useEffect(() => {
           <a href="#a-propos">À propos</a>
         </nav>
         <div className="actions">
-        {session && <PhotoEntete key={session.user.id} uid={session.user.id}
-          onClick={() => setEspace(true)} />}
-        {role === 'admin' && <button className="bouton" onClick={() => setAdmin(true)}>Administration</button>}
-        {session && <button className="bouton" onClick={() => setEspace(true)}>Espace artisan</button>}
-        {session
-  ? <button className="bouton" onClick={() => supabase.auth.signOut()}>
-      Déconnexion ({session.user.user_metadata.first_name})
-    </button>
-  : <button className="bouton" onClick={() => setOuvert(true)}>Se connecter</button>}
-         </div>
+          {role === 'admin' &&
+            <button className="bouton" onClick={() => setAdmin(true)}>Administration</button>}
+
+          {session && role !== 'admin' &&
+            (role === 'artisan' || session.user.user_metadata.account_type === 'artisan') &&
+            <button className="bouton" onClick={() => setEspace(true)}>Espace artisan</button>}
+
+          {session
+            ? <>
+                <button className="bouton" onClick={() => supabase.auth.signOut()}>
+                  Déconnexion
+                </button>
+                <PhotoEntete key={session.user.id} uid={session.user.id}
+                  nom={session.user.user_metadata.first_name} />
+              </>
+            : <button className="bouton" onClick={() => setOuvert(true)}>Se connecter</button>}
+        </div>
       </header>
       <Pages categories={categories} />
       {ouvert && <Auth onClose={() => setOuvert(false)} onArtisan={() => setEspace(true)} />}

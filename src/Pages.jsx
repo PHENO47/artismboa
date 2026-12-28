@@ -3,6 +3,8 @@ import { supabase } from './lib/supabase'
 import Catalogue from './Catalogue'
 import Assistant from './Assistant'
 import { avatarUrl } from './Avatar'
+import Article from './Article'
+import Profil from './Profil'
 
 const pages = {
   'musee-numerique': ['Musée numérique', 'Les objets, les techniques et les lieux de notre patrimoine.', 'musee'],
@@ -30,7 +32,7 @@ export default function Pages({ categories }) {
       const cible = window.location.hash.slice(1)
       setPage(cible)
       setTimeout(() => {
-        if (pages[cible]) window.scrollTo(0, 0)
+        if (pages[cible] || cible.startsWith('article-')) window.scrollTo(0, 0)
         else document.getElementById(cible)?.scrollIntoView()
       })
     }
@@ -42,7 +44,10 @@ export default function Pages({ categories }) {
     if (page === 'nos-artisans')
       supabase.rpc('list_artisans').then(({ data }) => setArtisans(data ?? []))
   }, [page])
-
+  
+  if (page.startsWith('article-'))
+  return <Article id={Number(page.slice(8))} />
+  if (page === 'mon-profil') return <Profil />
   if (!pages[page]) return null
   const [titre, sousTitre, image] = pages[page]
 
