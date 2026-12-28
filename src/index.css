@@ -182,3 +182,7 @@ img.pastille { object-fit:cover; }
 .annonces img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:10px; }
 .annonces .bouton { text-align:center; margin-top:.3rem; }
 @media (max-width:600px) { .annonces { grid-template-columns:repeat(2,1fr); } }
+.cites { display:flex; flex-wrap:wrap; gap:.8rem; white-space:normal; }
+.cites a { width:150px; display:flex; flex-direction:column; color:var(--brun); text-decoration:none; }
+.cites img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:10px; }
+.cites small { color:var(--orange); font-weight:600; }

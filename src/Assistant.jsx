@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import { supabase } from './lib/supabase'
+import { photo } from './ValidationCreations'
 
 export default function Assistant() {
-  const [reponse, setReponse] = useState('')
+  const [resultat, setResultat] = useState(null)
   const [envoi, setEnvoi] = useState(false)
 
   async function demander(e) {
@@ -10,7 +11,7 @@ export default function Assistant() {
     const question = new FormData(e.target).get('question')
     setEnvoi(true)
     const { data, error } = await supabase.functions.invoke('assistant', { body: { question } })
-    setReponse(error ? 'L’assistant est indisponible. Réessayez plus tard.' : data.reponse)
+    setResultat(error ? { reponse: 'L’assistant est indisponible. Réessayez plus tard.' } : data)
     setEnvoi(false)
   }
 
@@ -21,7 +22,18 @@ export default function Assistant() {
         <input name="question" placeholder="Votre question" maxLength={500} required />
         <button className="bouton" disabled={envoi}>{envoi ? 'Recherche…' : 'Demander'}</button>
       </form>
-      {reponse && <p className="reponse">{reponse}</p>}
+      {resultat && <div className="reponse">
+        <p>{resultat.reponse}</p>
+        <div className="cites">
+          {resultat.articles?.map((a) => (
+            <a key={a.id} href={`#article-${a.id}`}>
+              <img src={photo(a.image)} alt={a.title} />
+              <span>{a.title}</span>
+              <small>Voir l’article →</small>
+            </a>
+          ))}
+        </div>
+      </div>}
     </section>
   )
 }
