@@ -5,6 +5,7 @@ import Artisan from './Artisan'
 import Admin from './Admin'
 import Pages from './Pages'
 import { PhotoEntete } from './Avatar'
+import Footer from './Footer'
 
 const img = (n) => `/maquette/${n}${n.includes('.') ? '' : '.jpg'}`
 const photos = {
@@ -143,23 +144,7 @@ useEffect(() => {
         </div>
       </main>
 
-      <footer>
-        <div>
-          <img src="/logo.jpeg" alt="ArtisMboa" />
-          <p>La mémoire de nos créations,<br />l’avenir de notre patrimoine.</p>
-        </div>
-        <div>
-          <strong>Découvrir</strong>
-          <a href="#musee-numerique">Musée numérique</a>
-          <a href="#nos-artisans">Nos artisans</a>
-          <a href="#assistant-ia">Assistant culturel</a>
-          <a href="#a-propos">À propos</a>
-        </div>
-        <div>
-          <strong>Nous trouver</strong>
-          <span>Yaoundé, Cameroun</span>
-        </div>
-      </footer>
+      <Footer />
     </>
   )
 }

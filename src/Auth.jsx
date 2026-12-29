@@ -58,7 +58,11 @@ export default function Auth({ onClose, onArtisan }) {
         <input name="password" type="password" placeholder="Mot de passe" minLength={8} required />
         {inscription && <>
           <input name="confirmation" type="password" placeholder="Confirmer le mot de passe" required />
-          <label><input type="checkbox" required /> J’accepte les conditions d’utilisation et la politique de confidentialité</label>
+          <label>
+            <input type="checkbox" required /> J’accepte les{' '}
+            <a href="#conditions" target="_blank">conditions d’utilisation</a> et la{' '}
+            <a href="#confidentialite" target="_blank">politique de confidentialité</a>
+          </label>
         </>}
         {message && <p role="alert">{message}</p>}
         <button className="bouton" disabled={envoi}>

@@ -6,6 +6,7 @@ import { avatarUrl } from './Avatar'
 import Article from './Article'
 import Profil from './Profil'
 import Marketplace from './Marketplace'
+import Legal from './Legal'
 
 const pages = {
   'musee-numerique': ['Musée numérique', 'Les objets, les techniques et les lieux de notre patrimoine.', 'musee'],
@@ -49,6 +50,7 @@ export default function Pages({ categories }) {
   if (page.startsWith('article-'))
   return <Article id={Number(page.slice(8))} />
   if (page === 'mon-profil') return <Profil />
+  if (page === 'confidentialite' || page === 'conditions') return <Legal page={page} />
   if (!pages[page]) return null
   const [titre, sousTitre, image] = pages[page]
 

@@ -186,3 +186,68 @@ img.pastille { object-fit:cover; }
 .cites a { width:150px; display:flex; flex-direction:column; color:var(--brun); text-decoration:none; }
 .cites img { width:100%; aspect-ratio:1; object-fit:cover; border-radius:10px; }
 .cites small { color:var(--orange); font-weight:600; }
+.pied { background:radial-gradient(circle at top left,#145238,#082a1c); color:var(--creme); }
+.pied::before, .pied::after { content:""; display:block; height:18px;
+  background:repeating-linear-gradient(135deg,#c5620f 0 12px,#e0a52e 12px 24px,#1d6b3f 24px 36px,#8f1d14 36px 48px); }
+.pied::before { border-bottom:4px solid var(--or); }
+.pied-grille { max-width:1280px; margin:auto; padding:2rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:2rem; }
+.pied-grille > * + * { border-left:1px solid rgba(224,165,46,.45); padding-left:1.5rem; }
+.pied-marque { text-align:center; }
+.pied-marque img { width:120px; height:120px; object-fit:contain; background:#fff; border-radius:50%; border:3px solid var(--or); }
+.pied-col { display:flex; flex-direction:column; gap:.4rem; }
+.pied-col strong { color:var(--or); }
+.pied a { color:var(--creme); text-decoration:none; }
+.reseaux { display:flex; gap:.5rem; }
+.reseaux > * { width:38px; height:38px; display:grid; place-items:center; border-radius:50%; border:1px solid var(--or); font-weight:700; }
+.lettre { display:flex; }
+.lettre input { padding:.6rem; border:0; border-radius:8px 0 0 8px; font:inherit; min-width:0; }
+.lettre button { border:0; background:var(--orange); color:#fff; padding:0 1rem; border-radius:0 8px 8px 0; cursor:pointer; }
+.devise { align-self:center; color:var(--or); font:italic 1.5rem "Segoe Script", cursive; text-align:center; }
+@media (max-width:700px) {
+  .pied-grille { flex-direction:column; align-items:center; text-align:center; }
+  .pied-grille > * + * { border-left:0; padding-left:0; }
+  .pied-col { align-items:center; }
+}
+/* Pied de page compact */
+.pied::before, .pied::after { height:10px; }
+.pied-grille { display:grid; grid-template-columns:1.2fr 1.5fr 1.2fr 1.5fr 1.1fr; gap:1.2rem; align-items:center; padding:1rem 2rem; font-size:.85rem; }
+.pied-grille > * + * { padding-left:1.2rem; align-self:stretch; justify-content:center; }
+.pied-marque img { width:72px; height:72px; }
+.pied-marque p { margin:.3rem 0 0; font-size:.75rem; }
+.pied-col:nth-child(2) { display:grid; grid-template-columns:1fr 1fr; align-content:center; gap:.2rem .8rem; }
+.pied-col:nth-child(2) strong { grid-column:1 / -1; }
+.reseaux > * { width:30px; height:30px; }
+.lettre input { width:100%; padding:.45rem; }
+.pied .devise { display:flex; align-items:center; justify-content:center; margin:0; font-size:1.1rem; }
+
+@media (max-width:900px) {
+  .pied-grille { grid-template-columns:1fr 1fr; text-align:center; }
+  .pied-grille > * + * { border-left:0; padding-left:0; }
+  .pied-marque, .pied .devise { grid-column:1 / -1; }
+  .pied-col { align-items:center; }
+  .reseaux { justify-content:center; flex-wrap:wrap; }
+}
+@media (max-width:500px) {
+  .pied-grille { grid-template-columns:1fr; }
+}
+.bas { background:#0b3523; color:var(--creme); font-size:.85rem; border-top:5px solid var(--or); border-radius:50% 50% 0 0 / 28px 28px 0 0; }
+.bas::after { content:""; display:block; height:30px; border-top:3px solid var(--or);
+  background:conic-gradient(from 135deg at 50% 0, #c5620f 90deg, transparent 0) 0 0/36px 18px repeat-x,
+    conic-gradient(from -45deg at 50% 100%, #e0a52e 90deg, transparent 0) 18px 12px/36px 18px repeat-x, #5c1b10; }
+.bas-grille { max-width:1280px; margin:auto; padding:1.6rem 2rem 1rem; display:flex; flex-wrap:wrap; justify-content:space-between; gap:1.2rem; }
+.bas-grille > div:not(:first-child) { display:flex; flex-direction:column; gap:.2rem; border-left:1px solid var(--or); padding-left:1.2rem; }
+.bas a { color:var(--creme); text-decoration:none; }
+.bas strong { margin-bottom:.3rem; }
+.bas-marque { display:flex; align-items:center; gap:.7rem; }
+.bas-marque img { width:84px; height:84px; border-radius:50%; object-fit:contain; background:#fff; }
+.bas-marque div { display:flex; flex-direction:column; }
+.bas-marque b { font:700 1.7rem Georgia, serif; }
+.bas-marque b span { color:var(--or); }
+.bas-reseaux { display:flex; gap:.45rem; }
+.bas-reseaux > * { width:30px; height:30px; display:grid; place-items:center; border-radius:50%; background:var(--creme); color:#0b3523; font-weight:700; }
+.bas .bas-reseaux a { color:#0b3523; }
+.bas-devise { margin:0; align-self:center; text-align:center; color:var(--or); font:italic 1rem "Segoe Script", cursive; }
+@media (max-width:700px) {
+  .bas-grille { flex-direction:column; align-items:center; text-align:center; }
+  .bas-grille > div:not(:first-child) { border-left:0; padding-left:0; align-items:center; }
+}
